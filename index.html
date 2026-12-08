@@ -72,11 +72,11 @@ button.d{min-height:92px;padding:6px;text-align:left;display:flex;flex-direction
 </head>
 <body>
 <header><div class="hd"><div><h1 id="headline">2027 Season</h1><p id="sub">Loading your data…</p></div><p id="fresh" class="num"></p></div></header>
-<nav aria-label="Views"><a href="#today">Today</a><a href="#calendar">Calendar</a><a class="noStatic" href="#recovery">Sleep and recovery</a><a href="#season">Season</a><a href="#goals">Goals</a></nav>
+<nav aria-label="Views"><a href="#today">Today</a><a href="#calendar">Calendar</a><a href="#recovery">Sleep and recovery</a><a href="#season">Season</a><a href="#goals">Goals</a></nav>
 <main>
 <section id="v-today" class="view">
  <div class="grid">
-  <div class="card noStatic"><div class="call"><div id="dot" class="dot grey">…</div><div><h2 id="callT">Readiness</h2><p id="callW" class="mute"></p></div></div><div class="stats" id="lastNight"></div></div>
+  <div class="card"><div class="call"><div id="dot" class="dot grey">…</div><div><h2 id="callT">Readiness</h2><p id="callW" class="mute"></p></div></div><div class="stats" id="lastNight"></div></div>
   <div class="card"><h2>Today's session</h2><div id="todaySess" class="mute">No plan loaded yet.</div><p id="gap" class="small noStatic"></p></div>
  </div>
  <div class="grid" style="margin-top:16px">
@@ -133,7 +133,7 @@ let db=null,feel=0;
 
 // views
 const views=['today','calendar','recovery','season','goals'];
-function route(){let v=views.includes(location.hash.slice(1))?location.hash.slice(1):'today';if(v==='recovery'&&document.body.classList.contains('static'))v='today';
+function route(){let v=views.includes(location.hash.slice(1))?location.hash.slice(1):'today';
  for(const x of views){$('v-'+x).classList.toggle('on',x===v)}
  for(const a of document.querySelectorAll('nav a')){if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
  requestAnimationFrame(drawAll)}
@@ -258,7 +258,7 @@ $('ck').addEventListener('submit',async e=>{e.preventDefault();if(!db){$('msg').
 
 route();
 function staticMode(){document.body.classList.add('static');route();
- fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{Object.assign(S,{plan:d.plan||[],races:d.races||[],goals:d.goals||[],meta:d.meta||null});renderAll()}).catch(e=>{$('sub').textContent='Could not load the plan ('+e.message+').'})}
+ fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{Object.assign(S,{days:d.days||[],plan:d.plan||[],races:d.races||[],goals:d.goals||[],meta:d.meta||null});renderAll()}).catch(e=>{$('sub').textContent='Could not load the plan ('+e.message+').'})}
 (async()=>{if(typeof claude==='undefined'||!claude||typeof claude.use!=='function'){staticMode();return}db=await claude.use('db');if(!db){$('sub').textContent='Open this page signed in to Claude to see your data.';return}load()})();
 }
 </script>
