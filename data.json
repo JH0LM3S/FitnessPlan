@@ -1,0 +1,287 @@
+{
+ "meta": {
+  "updatedAt": "2026-12-08T11:00:00",
+  "predictions": {
+   "k5": "21:17",
+   "k10": "46:45",
+   "half": "1:46:41",
+   "marathon": "3:56:25"
+  },
+  "pbs": {
+   "k5": "23:17",
+   "k10": "49:38",
+   "half": "1:57",
+   "marathon": "none yet"
+  },
+  "targets": {
+   "k5": "sub-22",
+   "k10": "",
+   "half": "sub-1:50",
+   "marathon": "after Wexford"
+  },
+  "vo2Trend": [
+   {
+    "d": "2026-09-15",
+    "v": 53.9
+   },
+   {
+    "d": "2026-09-24",
+    "v": 54.4
+   },
+   {
+    "d": "2026-10-02",
+    "v": 55.2
+   },
+   {
+    "d": "2026-11-01",
+    "v": 55.2
+   },
+   {
+    "d": "2026-11-10",
+    "v": 54.8
+   },
+   {
+    "d": "2026-12-08",
+    "v": 54.8
+   }
+  ]
+ },
+ "plan": [
+  {
+   "date": "2026-12-08",
+   "title": "Rest",
+   "detail": "Rest day.",
+   "kind": "rest"
+  },
+  {
+   "date": "2026-12-09",
+   "title": "Walk 30-45 min",
+   "detail": "Easy walk, no training.",
+   "kind": "walk"
+  },
+  {
+   "date": "2026-12-10",
+   "title": "Easy 5 km",
+   "detail": "First run back. Zone 2 (HR 150-165), conversational. Walk breaks are fine.",
+   "kind": "run"
+  },
+  {
+   "date": "2026-12-11",
+   "title": "Home circuit, 20 min",
+   "detail": "3 easy rounds: 10 squats, 10 push-ups, 10 reverse lunges each leg, 30 s plank, 10 glute bridges.",
+   "kind": "strength"
+  },
+  {
+   "date": "2026-12-12",
+   "title": "Walk 30 min (optional)",
+   "detail": "Nothing more.",
+   "kind": "walk"
+  },
+  {
+   "date": "2026-12-13",
+   "title": "Easy 7 km",
+   "detail": "Zone 2, the slower the better.",
+   "kind": "run"
+  },
+  {
+   "date": "2026-12-14",
+   "title": "Home circuit, 25 min",
+   "detail": "4 rounds. Add 5 push-ups if the last one felt easy.",
+   "kind": "strength"
+  },
+  {
+   "date": "2026-12-15",
+   "title": "Easy 6 km + 4 x 20 s strides",
+   "detail": "Zone 2; strides relaxed and fast, full walk back between.",
+   "kind": "run"
+  },
+  {
+   "date": "2026-12-17",
+   "title": "Progression 6 km",
+   "detail": "2 km easy, 2 km steady (4:50-5:00/km), 2 km easy.",
+   "kind": "run"
+  },
+  {
+   "date": "2026-12-19",
+   "title": "parkrun, steady (not a PB attempt)",
+   "detail": "Hard-ish but controlled, about 24-25 min.",
+   "kind": "run"
+  },
+  {
+   "date": "2026-12-21",
+   "title": "Rest",
+   "detail": "Rest day.",
+   "kind": "rest"
+  },
+  {
+   "date": "2026-12-23",
+   "title": "Easy 5 km",
+   "detail": "Zone 2.",
+   "kind": "run"
+  },
+  {
+   "date": "2026-12-24",
+   "title": "Home circuit, 15 min",
+   "detail": "2-3 rounds.",
+   "kind": "strength"
+  },
+  {
+   "date": "2026-12-26",
+   "title": "Easy 8 km",
+   "detail": "Zone 2. Christmas Day is a free day.",
+   "kind": "run"
+  },
+  {
+   "date": "2026-12-28",
+   "title": "Easy 6 km",
+   "detail": "Zone 2.",
+   "kind": "run"
+  },
+  {
+   "date": "2026-12-29",
+   "title": "Home circuit, 25 min",
+   "detail": "4 rounds.",
+   "kind": "strength"
+  },
+  {
+   "date": "2026-12-30",
+   "title": "6 x 1 min at 5k effort",
+   "detail": "About 4:25/km, 1 min jog between, 2 km easy before and after.",
+   "kind": "reps"
+  },
+  {
+   "date": "2027-01-01",
+   "title": "Rest or easy 5 km",
+   "detail": "Your call.",
+   "kind": "rest"
+  },
+  {
+   "date": "2027-01-02",
+   "title": "Easy long run, 10 km",
+   "detail": "Zone 2.",
+   "kind": "run"
+  },
+  {
+   "date": "2027-01-03",
+   "title": "Rest",
+   "detail": "Marathon base build starts this week.",
+   "kind": "rest"
+  }
+ ],
+ "races": [
+  {
+   "date": "2027-01-16",
+   "tbc": true,
+   "when": "Mid Jan",
+   "name": "5k PB attempt, parkrun",
+   "short": "5k PB",
+   "priority": "C",
+   "note": "Sub-22 A goal, beat 23:17 B goal"
+  },
+  {
+   "date": "2027-03-07",
+   "tbc": true,
+   "when": "Early Mar",
+   "name": "Great Gorey Run",
+   "short": "Gorey",
+   "priority": "C",
+   "note": "Date TBC"
+  },
+  {
+   "date": "2027-04-18",
+   "tbc": false,
+   "when": "Sun 18 Apr",
+   "name": "Wexford Half Marathon",
+   "short": "Wexford Half",
+   "priority": "B+",
+   "note": "PB attempt: sub-1:50"
+  },
+  {
+   "date": "2027-05-02",
+   "tbc": false,
+   "when": "Sun 2 May",
+   "name": "Great Limerick Run, 6 miles",
+   "short": "Limerick",
+   "priority": "C",
+   "note": "About 9.7 km"
+  },
+  {
+   "date": "2027-08-21",
+   "tbc": true,
+   "when": "Late Aug",
+   "name": "Knock ME Down Challenge",
+   "short": "Knock ME Down",
+   "priority": "B",
+   "note": "35 km bike, run, kayak; date TBC"
+  },
+  {
+   "date": "2027-08-22",
+   "tbc": true,
+   "when": "Late Aug",
+   "name": "Clonmel Half Marathon",
+   "short": "Clonmel Half",
+   "priority": "B",
+   "note": "Only if not the Knock ME Down weekend"
+  },
+  {
+   "date": "2027-10-02",
+   "tbc": true,
+   "when": "Early Oct",
+   "name": "Kilkenny Medieval Marathon",
+   "short": "Kilkenny Marathon",
+   "priority": "A",
+   "note": "A race; date TBC"
+  },
+  {
+   "date": "2027-10-24",
+   "tbc": false,
+   "when": "Sun 24 Oct",
+   "name": "Dublin Marathon",
+   "short": "Dublin (alt)",
+   "priority": "A alt",
+   "note": "Only with a transfer or charity place"
+  }
+ ],
+ "goals": [
+  {
+   "order": 0,
+   "area": "Training",
+   "title": "Back to training by January",
+   "status": "on track",
+   "detail": "3 runs and 1-2 home circuits a week, all easy until 30 Dec.",
+   "next": "Easy 5 km on Thu 10 Dec"
+  },
+  {
+   "order": 1,
+   "area": "Training",
+   "title": "Kilkenny Medieval Marathon (A race)",
+   "status": "on track",
+   "detail": "Early October 2027. Garmin predicts 3:56 today.",
+   "next": "Set the target time after the Wexford Half"
+  },
+  {
+   "order": 2,
+   "area": "Training",
+   "title": "Wexford Half: sub-1:50",
+   "status": "on track",
+   "detail": "Sun 18 Apr 2027. PB 1:57; Garmin predicts 1:46:41.",
+   "next": "Marathon build starts in January"
+  },
+  {
+   "order": 3,
+   "area": "Training",
+   "title": "5k PB in mid-January: sub-22",
+   "status": "on track",
+   "detail": "PB 23:17.",
+   "next": "6 x 1 min at 5k effort on 30 Dec"
+  },
+  {
+   "order": 4,
+   "area": "Training",
+   "title": "Bike and the Ironman path",
+   "status": "to do",
+   "detail": "Bike arrives June or July 2027. Ironman by 2030/31; triathlons from 2028.",
+   "next": "Pick a bike budget by May"
+  }
+ ]
+}

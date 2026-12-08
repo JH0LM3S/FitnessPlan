@@ -64,6 +64,7 @@ button.d{min-height:92px;padding:6px;text-align:left;display:flex;flex-direction
 .chip.race{background:var(--or);color:#fff;border-color:var(--or);font-weight:600}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:13px;color:var(--mute)}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--k);margin-right:5px}
 .kdot{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--k);margin-right:6px}
+.static .noStatic{display:none!important}
 #msg{min-height:1.4em}.warn{color:var(--r);font-weight:600}
 @media(max-width:600px){button.d{min-height:58px;padding:4px}.chip{font-size:0;height:6px;padding:0;border-left:0;background:var(--k)}.chip.race{background:var(--or)}.call{grid-template-columns:1fr}.dot{width:80px;height:80px}.list li{grid-template-columns:4.6em minmax(0,1fr)}.list li .tag{grid-column:2;justify-self:start}}
 @media(prefers-reduced-motion:no-preference){.view.on{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
@@ -71,15 +72,15 @@ button.d{min-height:92px;padding:6px;text-align:left;display:flex;flex-direction
 </head>
 <body>
 <header><div class="hd"><div><h1 id="headline">2027 Season</h1><p id="sub">Loading your data…</p></div><p id="fresh" class="num"></p></div></header>
-<nav aria-label="Views"><a href="#today">Today</a><a href="#calendar">Calendar</a><a href="#recovery">Sleep and recovery</a><a href="#season">Season</a><a href="#goals">Goals</a></nav>
+<nav aria-label="Views"><a href="#today">Today</a><a href="#calendar">Calendar</a><a class="noStatic" href="#recovery">Sleep and recovery</a><a href="#season">Season</a><a href="#goals">Goals</a></nav>
 <main>
 <section id="v-today" class="view">
  <div class="grid">
-  <div class="card"><div class="call"><div id="dot" class="dot grey">…</div><div><h2 id="callT">Readiness</h2><p id="callW" class="mute"></p></div></div><div class="stats" id="lastNight"></div></div>
-  <div class="card"><h2>Today's session</h2><div id="todaySess" class="mute">No plan loaded yet.</div><p id="gap" class="small"></p></div>
+  <div class="card noStatic"><div class="call"><div id="dot" class="dot grey">…</div><div><h2 id="callT">Readiness</h2><p id="callW" class="mute"></p></div></div><div class="stats" id="lastNight"></div></div>
+  <div class="card"><h2>Today's session</h2><div id="todaySess" class="mute">No plan loaded yet.</div><p id="gap" class="small noStatic"></p></div>
  </div>
  <div class="grid" style="margin-top:16px">
-  <div class="card"><h2>Check in</h2>
+  <div class="card noStatic"><h2>Check in</h2>
    <form id="ck"><label>How do you feel? <span class="small">1 wrecked, 5 flying</span><div class="feel" id="feel"></div></label>
     <div class="row"><label style="flex:1">Weight (kg)<input id="wt" type="number" step="0.1" inputmode="decimal"></label>
     <label style="flex:1">Session done?<select id="done"><option value="">Not yet</option><option>Done as planned</option><option>Done, changed</option><option>Skipped</option><option>Rest day</option></select></label></div>
@@ -113,7 +114,7 @@ button.d{min-height:92px;padding:6px;text-align:left;display:flex;flex-direction
 <section id="v-goals" class="view">
  <div class="grid">
   <div class="card"><h2>Training goals</h2><div id="goalList"></div></div>
-  <div class="card"><h2>Check-in history</h2><ul class="list" id="ckList"></ul></div>
+  <div class="card noStatic"><h2>Check-in history</h2><ul class="list" id="ckList"></ul></div>
  </div>
 </section>
 </main>
@@ -132,7 +133,7 @@ let db=null,feel=0;
 
 // views
 const views=['today','calendar','recovery','season','goals'];
-function route(){const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'today';
+function route(){let v=views.includes(location.hash.slice(1))?location.hash.slice(1):'today';if(v==='recovery'&&document.body.classList.contains('static'))v='today';
  for(const x of views){$('v-'+x).classList.toggle('on',x===v)}
  for(const a of document.querySelectorAll('nav a')){if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
  requestAnimationFrame(drawAll)}
@@ -241,7 +242,7 @@ $('calPrev').addEventListener('click',()=>{calM=new Date(calM.getFullYear(),calM
 $('calNext').addEventListener('click',()=>{calM=new Date(calM.getFullYear(),calM.getMonth()+1,1);renderCal()});
 addEventListener('keydown',e=>{if(!$('v-calendar').classList.contains('on')||e.target.closest('input,textarea,select'))return;if(e.key==='ArrowLeft')$('calPrev').click();if(e.key==='ArrowRight')$('calNext').click()});
 function renderAll(){renderCal();renderToday();renderRecovery();renderSeason();renderGoals();
- if(S.meta?.updatedAt)$('fresh').textContent='Data to '+new Date(S.meta.updatedAt).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+ if(S.meta?.updatedAt)$('fresh').textContent=(document.body.classList.contains('static')?'Plan as of ':'Data to ')+new Date(S.meta.updatedAt).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
  if(!S.races.length)$('sub').textContent='Waiting for data from Coach.';drawAll()}
 
 async function load(){const t=setTimeout(()=>{$('sub').textContent='Still loading… check you are signed in.'},10000);
@@ -256,7 +257,9 @@ $('ck').addEventListener('submit',async e=>{e.preventDefault();if(!db){$('msg').
  $('msg').textContent='Saving…';try{await db.doc('checkins/'+today).set(data);S.checkins[today]=data;renderGoals();renderCal();$('msg').textContent='Saved at '+at.slice(11)}catch(err){$('msg').textContent='Not saved: '+(err.message||err)}});
 
 route();
-(async()=>{db=await claude.use('db');if(!db){$('sub').textContent='Open this page signed in to Claude to see your data.';return}load()})();
+function staticMode(){document.body.classList.add('static');route();
+ fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{Object.assign(S,{plan:d.plan||[],races:d.races||[],goals:d.goals||[],meta:d.meta||null});renderAll()}).catch(e=>{$('sub').textContent='Could not load the plan ('+e.message+').'})}
+(async()=>{if(typeof claude==='undefined'||!claude||typeof claude.use!=='function'){staticMode();return}db=await claude.use('db');if(!db){$('sub').textContent='Open this page signed in to Claude to see your data.';return}load()})();
 }
 </script>
 </body>
